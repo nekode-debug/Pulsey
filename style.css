@@ -29,6 +29,7 @@ body {
   min-height: 100vh;
   font-family: var(--fuente-texto);
   display: flex; /* barra lateral y contenido, uno al lado del otro */
+  user-select: none; /*Para que nada se seleccione sin necesidad*/
 }
 
 .lateral_bar {
@@ -91,8 +92,12 @@ button {
 }
 
 .audio_options {
-    display: flex;
+    display: none;            /* ocultos: el sonido empieza apagado */
     gap: 1.25rem;             /* espacio entre BIP y PUM */
+}
+
+body.sound_on .audio_options {
+    display: flex;            /* visibles cuando el sonido está encendido */
 }
 
 .audio_button {

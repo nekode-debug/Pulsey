@@ -67,3 +67,60 @@ function stopDragging() {
 
 arrow.addEventListener('pointerup', stopDragging);
 arrow.addEventListener('pointercancel', stopDragging);   // el sistema interrumpió el arrastre
+
+//Para el sonido
+const audio = new AudioContext();   // el sistema de audio, uno solo para toda la app
+const soundButton = document.getElementById('sound_button');
+const soundIcon = document.getElementById('sound_icon');
+//Función para cambiar el icono del botón de sonido
+soundButton.addEventListener('click', () => {            // escuchar
+    document.body.classList.toggle('sound_on');   // cambiar
+    if (document.body.classList.contains('sound_on')) {
+        soundIcon.src = 'img/icon_audio.png';
+        soundIcon.alt = 'Sound on';
+        audio.resume();   // despierta el audio del navegador (necesita un clic)
+    } else {
+        soundIcon.src = 'img/icon_non_audio.png';
+        soundIcon.alt = 'Sound off';
+    }
+});
+
+// pip
+
+function playPip() {
+    const now = audio.currentTime;
+
+    const osc = audio.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = 1000;
+
+    const gain = audio.createGain();
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.08);
+}
+
+//Para el sonido: Pum
+
+function playPum() {
+    const now = audio.currentTime;
+
+    const osc = audio.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = 1000;
+
+    const gain = audio.createGain();
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.08);
+}
