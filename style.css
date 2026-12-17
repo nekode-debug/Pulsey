@@ -1,0 +1,287 @@
+/* Paleta de Pulsey */
+:root {
+  --celeste: #38b6ff;   /* fondo modo serial */
+  --amarillo: #ffea97;  /* fondo modo demo / barra lateral */
+  --rosa: #ff3f7e;
+  --azul: #5170ff;
+  --vino: #7a0a3a;      /* texto */
+  --gris-claro: #c8d1d9;  /* rellenos: marco del monitor, interruptor, anillo del botón */
+  --gris-oscuro: #555555; /* bordes, parlante, poste de la bandera */
+  --gris-borde: #a6a6a6;
+  --crema:#fff8d4;
+  --rosa-claro: #ffd0e0;  /* pantalla del BPM */
+
+
+  --fuente-texto: 'JetBrains Mono', monospace;
+  --fuente-logo: 'Kaushan Script', cursive;
+}
+
+/* Parte inicial */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--celeste);
+  color: var(--vino);
+  min-height: 100vh;
+  font-family: var(--fuente-texto);
+  display: flex; /* barra lateral y contenido, uno al lado del otro */
+}
+
+.lateral_bar {
+    background-color: var(--amarillo);
+    width: 9.5rem;
+    flex-shrink: 0;
+    padding: 1rem;
+    display: flex;            /* la barra pasa a ser contenedor flex */
+    flex-direction: column;   /* sus hijos van uno debajo del otro */
+    align-items: center;      /* y centrados horizontalmente */
+}
+
+.logo {
+    font-family: var(--fuente-logo);
+    font-size: 2.5rem;
+    margin-top: 1rem;
+    margin-bottom: 4rem;
+    color:var(--rosa);
+}
+
+.interruptor {
+    display: flex;
+    justify-content: space-around; /* cada palabra queda en el centro de su mitad */
+    width: 80%;
+    height: 12.5rem;
+    margin-bottom: 2;
+    background-color: var(--gris-claro);
+    flex-direction: column;   /* sus hijos van uno debajo del otro */
+    align-items: center; 
+    position: relative;       /* punto de referencia del switch */
+}
+
+.switch {
+    width: 75%;
+    height: 5rem;
+    position: absolute;       /* se ubica respecto a .interruptor */
+    top: 0.75rem;             /* distancia al borde de arriba */
+    left: 12.5%;              /* centrado: (100% - 75%) / 2 */
+    background-color: var(--azul);
+}
+
+/* Sonido */
+button {
+    background: none;         /* quita el gris del navegador */
+    border: none;             /* quita el borde del navegador */
+    font: inherit;            /* usa la fuente de la página */
+    color: inherit;           /* usa el color de la página */
+    cursor: pointer;          /* la manito */
+}
+
+.sound_button {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+}
+
+.icon_audio {
+    display: block;           /* quita el espacio extra debajo de la imagen */
+    width: 6rem;
+    height: auto;             /* mantiene la proporción */
+}
+
+.audio_options {
+    display: flex;
+    gap: 1.25rem;             /* espacio entre BIP y PUM */
+}
+
+.audio_button {
+    width: 2.4rem;
+    height: 2.4rem;
+    background-color: #f6c6af;
+    border-radius: 0.5rem;    /* esquinas redondeadas */
+}
+
+.audio_button:hover {
+    transform: scale(1.05);   /* agranda un poco el botón */
+}
+
+/* Monitor */
+.content {
+    width: 82.3rem;           /* lo que ocupan todos los elementos */
+    margin: 0 auto;           /* centrado en el espacio que deja la barra */
+    padding: 2.5rem;
+    position: relative;       /* punto de referencia de la mascota */
+    min-height: 44rem;        /* que siempre quepa la mascota */
+}
+
+.monitor {
+    width: 42rem;
+    padding: 2.5rem;          /* la franja gris alrededor de la pantalla */
+    background-color: var(--gris-claro);
+    border: 0.5rem solid var(--gris-borde);
+    border-radius: 2rem;
+}
+
+.screen {
+    display: block;           /* quita el espacio extra de abajo */
+    width: 100%;              /* todo el ancho que deja el padding */
+    height: 23rem;
+    background-color: var(--crema);
+    border: 0.5rem solid var(--azul);
+    border-radius: 2rem;
+}
+
+/* Mascot */
+.mascot {
+    position: absolute;       /* se ubica respecto a .content */
+    top: 27.7rem;
+    left: 0;
+    width: 21rem;
+    z-index: 1;               /* por encima de lo demás */
+}
+
+/*Button to start*/
+.start_button {
+    position: absolute;       /* se ubica respecto a .content */
+    top: 4.25rem;
+    left: 56.4rem;            /* el medio entre el monitor y el contexto */
+    transform: translateX(-50%); /* lo centra en ese punto */
+    display: flex;
+    flex-direction: column;   /* el círculo arriba y el texto abajo */
+    align-items: center;
+    gap: 0.75rem;             /* espacio entre el círculo y el texto */
+    font-size: 1.5rem;
+}
+
+.start_circle {
+    width: 12rem;
+    height: 12rem;
+    background-color: var(--rosa);
+    border: 1.25rem solid var(--gris-claro); /* el anillo gris */
+    border-radius: 50%;       /* lo vuelve un círculo */
+}
+
+.start_circle:hover {
+    transform: scale(1.05);     /* agranda un poco el botón */
+}
+
+/* Pantalla del BPM */
+.bpm {
+    position: absolute;       /* se ubica respecto a .content */
+    top: 23.5rem;
+    left: 56.4rem;            /* el medio entre el monitor y el contexto */
+    transform: translateX(-50%); /* lo centra en ese punto */
+    display: flex;
+    flex-direction: column;   /* el monitor arriba y el texto abajo */
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+}
+
+.bpm_monitor {
+    width: 15rem;
+    padding: 0.7rem;          /* la franja gris */
+    background-color: var(--gris-claro);
+    border: 0.5rem solid var(--gris-borde);
+    border-radius: 2rem;
+}
+
+.bpm_screen {
+    display: flex;
+    justify-content: center;  /* en horizontal */
+    align-items: center;      /* en vertical */
+    height: 11.5rem;
+    color: var(--azul);
+    background-color: var(--rosa-claro);
+    border: 0.5rem solid var(--azul);
+    border-radius: 2rem;
+}
+
+/* Contexto */
+.context {
+    position: absolute;       /* se ubica respecto a .content */
+    top: 5.9rem;
+    left: 68rem;
+    display: flex;            /* el grupo y el poste, uno al lado del otro */
+    gap: 3.5rem;              /* aquí irá el triángulo */
+    font-size: 1.5rem;
+}
+
+.context_group {
+    display: flex;
+    flex-direction: column;   /* el rectángulo arriba y el texto abajo */
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.context_box {
+    width: 6.5rem;
+    height: 31.5rem;
+    background-color: var(--amarillo);
+    padding: 1.7rem 0 2.3rem; /* arriba, lados, abajo */
+    display: flex;
+    flex-direction: column;   /* las figuras, una debajo de otra */
+    justify-content: space-between; /* una arriba, una al medio y una abajo */
+}
+
+.context_box img {
+    width: 100%;              /* nunca más anchas que el rectángulo */
+    height: auto;             /* mantiene la proporción */
+}
+
+.context_pole {
+    width: 1.1rem;
+    height: 27rem;            /* el rectángulo (31.5) menos 2.25 arriba y 2.25 abajo */
+    margin-top: 2.25rem;      /* lo centra respecto al rectángulo */
+    background-color: var(--gris-borde);
+    border-radius: 1rem;      /* puntas redondas */
+    position: relative;       /* punto de referencia del triángulo */
+}
+
+.context_arrow {
+    position: absolute;       /* se ubica respecto a .context_pole */
+    top: 0;                   /* ejercicio: 0, descanso: 11.25rem, relajación: 22.5rem */
+    right: 50%;               /* el lado recto, en el centro de la barra */
+    width: 3.6rem;
+    height: 4.5rem;
+    background-color: var(--rosa);
+    clip-path: polygon(100% 0, 100% 100%, 0 50%); /* recorta el triángulo */
+    transition: top 0.3s ease-out; /* se desliza al cambiar de posición, 0.3s es el tiempo de la transición y ease-out significa que es más rápido al principio y más lento al final */
+    cursor: grab;             /* mano abierta: se puede agarrar */
+    touch-action: none;       /* que el dedo arrastre en vez de hacer scroll */
+}
+
+.context_arrow.dragging {
+    cursor: grabbing;         /* mano cerrada */
+    transition: none;         /* sigue al puntero sin retraso */
+}
+
+/*Para cambiar el modo*/
+body.demo .switch {
+    top: 6.75rem;
+}
+
+body.demo .lateral_bar {
+    background-color: var(--celeste);
+}
+
+body.demo .context_arrow {
+    background-color: var(--azul);
+}
+
+body.demo .context_box{
+    background-color: var(--celeste);
+}
+
+body.demo {
+    background-color: var(--amarillo);
+}
+
+/* Aviso */
+.disclaimer {
+    position: fixed;          /* se ubica respecto a la ventana */
+    bottom: 1rem;             
+    right: 1rem;              
+    font-size: 0.875rem;      /*14px */
+}

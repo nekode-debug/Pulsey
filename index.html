@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- page language -->
+<head> <!-- page information -->
+  <meta charset="UTF-8"> <!-- character encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- viewport settings of the device -->
+  <title>Pulsey</title>
+  <link rel="icon" type="image/png" href="img/logo2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- connect early to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Kaushan+Script&display=swap"> <!-- fonts -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body> <!--What people see -->
+  <!-- Aquí va la interfaz de Pulsey -->
+   <div class="lateral_bar">
+        <h2 class="logo">Pulsey</h2>
+        <div class="interruptor">
+            <p>DEMO</p>
+            <p>SERIAL</p>
+            <button class="switch" id="switch" aria-label="Switch between demo and serial"></button>
+            </div>
+            <button class="sound_button" id="sound_button"><img src="img/icon_audio.png" alt="Sound" class="icon_audio"></button>
+            <div class="audio_options">
+                <button class="audio_button" id="audio_button1">BIP</button>
+                <button class="audio_button" id="audio_button2">PUM</button>
+        </div>
+   </div>
+   <main class="content"> <!--Light blue area-->
+    <div class="monitor">
+        <canvas class="screen" id="screen"></canvas> <!--where JavaScript will draw-->
+    </div>
+    <img src="img/heart_normal.png" alt="Pulsey, the heart mascot" class="mascot" id="mascot">
+    <div class="start_button">
+        <button class="start_circle" id="start_button" aria-labelledby="start_label"></button>
+        <span id="start_label">Connect sensor</span>
+    </div>
+    <div class="bpm">
+    <div class="bpm_monitor"> <!-- BPM monitor Section-->
+        <div class="bpm_screen" id="bpm_value">Measuring...</div>
+        </div>
+        <span>BPM</span>
+    </div>
+    <div class="context"> <!-- Context section -->
+        <div class="context_group">
+            <div class="context_box">
+                <button class="context_option" data-level="0"><img src="img/heart_exercise.png" alt="Exercise"></button>
+                <button class="context_option" data-level="1"><img src="img/heart_rest.png" alt="Rest"></button>
+                <button class="context_option" data-level="2"><img src="img/heart_relaxedd.png" alt="Relaxed"></button>
+            </div>
+            <span>Context</span>
+        </div>
+        <div class="context_pole">
+            <div class="context_arrow" id="context_arrow"></div>
+        </div>
+    </div>
+    <p class="disclaimer">Note: This is not a medical device.</p>
+</main>
+</body>
+</html>
