@@ -111,6 +111,10 @@ body.sound_on .audio_options {
     transform: scale(1.05);   /* agranda un poco el botón */
 }
 
+.audio_button.selected {
+    box-shadow: 0 0 0 0.15rem var(--vino);   /* contorno del sonido elegido */
+}
+
 /* Monitor */
 .content {
     width: 82.3rem;           /* lo que ocupan todos los elementos */
