@@ -112,11 +112,11 @@ function playPum() {
 
     const osc = audio.createOscillator(); //Generador de la onda
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(150, now);   // empieza en 150 Hz
-    osc.frequency.exponentialRampToValueAtTime(50, now + 0.1);   // baja a 50 Hz en 0.1 s: el golpe
+    osc.frequency.setValueAtTime(300, now);   // empieza en 300 Hz, para que se oiga en parlantes pequeños
+    osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);   // baja a 100 Hz en 0.1 s: el golpe
 
     const gain = audio.createGain(); //Para controlar el volumen de la onda
-    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.setValueAtTime(0.8, now);   // más fuerte que el pip: los graves se oyen menos
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25); //Para que decaiga exponencialmente
 
     osc.connect(gain);
@@ -147,3 +147,47 @@ pumButton.addEventListener('click', () => {
     pumButton.classList.add('selected');   
     bipButton.classList.remove('selected');     
 });
+
+//La señal simulada
+
+//Animación del corazón
+const heart = document.getElementById('mascot');
+//Para recordar la posición
+let isDown = false;       // ¿está agachada?
+let eyesClosed = false;   // ¿tiene los ojos cerrados?
+
+//Dibujar la animación
+function drawHeart() {
+    if (isDown && eyesClosed) {
+        heart.src = 'img/heart_normal_down_closed.png';
+    } else if (isDown) {
+        heart.src = 'img/heart_normal_down_open.png';
+    } else if (eyesClosed) {
+        heart.src = 'img/heart_normal_closed_eyes.png';
+    } else {
+        heart.src = 'img/heart_normal.png';
+    }
+}
+
+//Función para que el corazón se agache 
+function toggleCrouch() {
+    isDown = !isDown;   // si era false pasa a true, y al revés
+    drawHeart();
+}
+
+setInterval(toggleCrouch, 1000);
+
+//Función para que el corazón cierre los ojos
+function closeEyes() {
+    eyesClosed = true;
+    drawHeart();
+    setTimeout(openEyes, 150);    // cerrados muy poquito
+}
+
+function openEyes() {
+    eyesClosed = false;
+    drawHeart();
+    setTimeout(closeEyes, 3000);  // abiertos un buen rato
+}
+
+openEyes();
