@@ -17,8 +17,8 @@ def gauss(t, A, c, s):
 #es ña fórmula de una campana gaussiana
 
 #Data for the Gaussian function
-big = gauss(t, 1, T/2, 0.1) # Big Gaussian --> t, altura, centro, ancho
-small = gauss(t, 0.5, T/2, 0.05) # Small Gaussian --> t, altura, centro, ancho
+big = gauss(t, 1, 0.25*T, 0.07) # Big Gaussi9an --> t, altura, centro, ancho
+small = gauss(t, 0.4, 0.55*T, 0.08) # Small Gaussian --> t, altura, centro, ancho
 
 #the values
 #superposition of the two Gaussians
@@ -34,3 +34,18 @@ plt.xlabel("Time (s)") # Label for the x-axis
 plt.ylabel("Amplitude") # Label for the y-axis
 plt.grid() # Show grid
 plt.show() # Display the plot
+
+# Continuous signal
+t_long = np.arange(0, 10, 1/fs)      # 10 seconds
+phase = t_long % T                   # where are we inside the current beat?
+
+signal = gauss(phase, 1, 0.25*T, 0.07) + gauss(phase, 0.4, 0.55*T, 0.08)
+noise = np.random.normal(0, 0.03, len(t_long))   # mean, amount, how many
+noisy = signal + noise
+
+#graphic
+plt.figure()
+plt.plot(t_long, noisy)
+plt.xlabel("Time (s)")
+plt.grid()
+plt.show()
